@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+option go_package = "analytics-service-go/analytics";
+
+package analytics;
+
+service AnalyticsService {
+  rpc TrackEvent (EventRequest) returns (EventResponse);
+  rpc GetStats (StatsRequest) returns (StatsResponse);
+}
+
+message EventRequest {
+  string user_id = 1;
+  string event_type = 2;
+}
+
+message EventResponse {
+  string status = 1;
+}
+
+message StatsRequest {}
+
+message StatsResponse {
+  int32 total_events = 1;
+}
